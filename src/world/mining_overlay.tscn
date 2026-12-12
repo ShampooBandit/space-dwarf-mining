@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://c2bu8yr1vo0w2"]
+
+[ext_resource type="Texture2D" uid="uid://bhbr61hsw7j2a" path="res://assets/visual/tiles.png" id="1_j0n5s"]
+[ext_resource type="Script" uid="uid://cidmiml5k11wf" path="res://src/world/mining_overlay.gd" id="1_qgeqs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjnni"]
+atlas = ExtResource("1_j0n5s")
+region = Rect2(104, 144, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgeqs"]
+atlas = ExtResource("1_j0n5s")
+region = Rect2(112, 144, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4ndn"]
+atlas = ExtResource("1_j0n5s")
+region = Rect2(120, 144, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r2whl"]
+atlas = ExtResource("1_j0n5s")
+region = Rect2(128, 144, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24v2i"]
+atlas = ExtResource("1_j0n5s")
+region = Rect2(136, 144, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bai2n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjnni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qgeqs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4ndn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r2whl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_24v2i")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 0.0
+}]
+
+[node name="MiningOverlay" type="Node2D" unique_id=1139190709]
+z_index = 1
+script = ExtResource("1_qgeqs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1310039795]
+sprite_frames = SubResource("SpriteFrames_bai2n")

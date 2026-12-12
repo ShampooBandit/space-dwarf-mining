@@ -14,6 +14,9 @@
 [ext_resource type="Script" uid="uid://dblr0hu0ie6i0" path="res://src/player/states/falling.gd" id="6_hrerp"]
 [ext_resource type="Texture2D" uid="uid://c1vyqd0fv876q" path="res://assets/visual/player/2DPCT_Walk.png" id="7_2smqc"]
 [ext_resource type="Script" uid="uid://ef8kg031ew08" path="res://src/player/oxygen_tank.gd" id="7_rl62b"]
+[ext_resource type="Texture2D" uid="uid://c7br75y0tfa4t" path="res://assets/visual/oxygen.png" id="15_wlj80"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bai2n"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rl62b"]
 atlas = ExtResource("1_o822w")
@@ -340,8 +343,16 @@ script = ExtResource("5_6bm8s")
 [node name="Falling" type="Node" parent="StateMachine" unique_id=2100937484]
 script = ExtResource("6_hrerp")
 
-[node name="OxygenTank" type="Node" parent="." unique_id=663267639]
+[node name="OxygenTank" type="Node2D" parent="." unique_id=57257421 node_paths=PackedStringArray("Owner")]
 script = ExtResource("7_rl62b")
+Owner = NodePath("..")
+
+[node name="Area2D" type="Area2D" parent="OxygenTank" unique_id=575600955]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OxygenTank/Area2D" unique_id=153506944]
+shape = SubResource("CircleShape2D_bai2n")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=9923393]
 sprite_frames = SubResource("SpriteFrames_bai2n")
@@ -382,4 +393,16 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 0, 0, 0.22352941)
 
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=231407640]
+visible = false
+offset_left = -4.0
+offset_top = -19.0
+offset_right = 4.0
+offset_bottom = -11.0
+value = 33.0
+fill_mode = 4
+texture_over = ExtResource("15_wlj80")
+
+[connection signal="area_entered" from="OxygenTank/Area2D" to="OxygenTank" method="_on_refill_area_entered"]
+[connection signal="area_exited" from="OxygenTank/Area2D" to="OxygenTank" method="_on_refill_area_exited"]
 [connection signal="body_shape_entered" from="Drill/DrillCollision" to="." method="_on_drill_collision_body_shape_entered"]

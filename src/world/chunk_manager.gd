@@ -52,13 +52,6 @@ func _process(_delta: float) -> void:
 		
 		for i in mini(CHUNKS_PER_FRAME, load_queue.size()):
 			load_chunk(load_queue.pop_front())
-		
-		player.target_tile = get_target_tile_position()
-		
-		if Input.is_action_pressed("mining"):
-			ground.set_cell(ground.local_to_map(player.target_tile), 0, Vector2i(5, 0))
-		elif Input.is_action_pressed("right_click"):
-			ground.set_cell(ground.local_to_map(player.target_tile), 0, player.selected_tile)
 
 # Coordinates
 
@@ -70,14 +63,6 @@ func cell_to_chunk(cell: Vector2i) -> Vector2i:
 
 func world_to_chunk(world_pos: Vector2) -> Vector2i:
 	return cell_to_chunk(ground.local_to_map(ground.to_local(world_pos)))
-
-func get_target_tile_position() -> Vector2i:
-	var tile_pos := ground.local_to_map(ground.get_local_mouse_position())
-	
-	if ground.get_cell_source_id(tile_pos) > -1:
-		return ground.map_to_local(tile_pos)
-	
-	return Vector2i.ZERO
 
 func get_atlas_coords(t: int) -> Vector2i:
 	match t:

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b2gk35g4wpk1q"]
+
+[ext_resource type="Script" uid="uid://cnnwbbcx4cnpa" path="res://src/objects/crashed_ship.gd" id="1_0i0rc"]
+[ext_resource type="Texture2D" uid="uid://brhnry5fv5hce" path="res://assets/visual/vehicle-2.png" id="1_axs43"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stybw"]
+size = Vector2(128, 79)
+
+[node name="CrashedShip" type="CharacterBody2D" unique_id=595399863]
+z_index = -1
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_0i0rc")
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=460353341]
+visible = false
+position = Vector2(-4, 1.5)
+shape = SubResource("RectangleShape2D_stybw")
+
+[node name="Vehicle2" type="Sprite2D" parent="." unique_id=1374431760]
+texture = ExtResource("1_axs43")
+
+[node name="RefillArea" type="Area2D" parent="." unique_id=740426077]
+collision_layer = 6
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RefillArea" unique_id=1382041556]
+position = Vector2(12, 1.5)
+shape = SubResource("RectangleShape2D_stybw")

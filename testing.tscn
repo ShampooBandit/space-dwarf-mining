@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://dpc7atkr16wlr" path="res://src/world/chunk_manager.gd" id="1_qrja6"]
 [ext_resource type="PackedScene" uid="uid://cyedcqusgl0bi" path="res://src/player/player.tscn" id="2_co24e"]
 [ext_resource type="Texture2D" uid="uid://bhbr61hsw7j2a" path="res://assets/visual/tiles.png" id="2_feb8i"]
+[ext_resource type="Script" uid="uid://cm3vvtw80bmdj" path="res://src/world/mining_manager.gd" id="2_jn4p2"]
+[ext_resource type="PackedScene" uid="uid://b2gk35g4wpk1q" path="res://src/objects/crashed_ship.tscn" id="3_lc7k4"]
+[ext_resource type="Texture2D" uid="uid://csv20fpj3eoka" path="res://assets/visual/blue-stars.png" id="4_kj3p2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kj3p2"]
 texture = ExtResource("2_feb8i")
@@ -962,8 +965,29 @@ script = ExtResource("1_qrja6")
 ground = NodePath("TileMapLayer")
 player = NodePath("../Player")
 
+[node name="MiningManager" type="Node" parent="ChunkManager" unique_id=1892952769 node_paths=PackedStringArray("ground", "player")]
+script = ExtResource("2_jn4p2")
+ground = NodePath("../TileMapLayer")
+player = NodePath("../../Player")
+
 [node name="TileMapLayer" type="TileMapLayer" parent="ChunkManager" unique_id=1114094469]
 tile_set = SubResource("TileSet_co24e")
 
-[node name="Player" parent="." unique_id=1790906927 instance=ExtResource("2_co24e")]
+[node name="CrashedShip" parent="ChunkManager" unique_id=595399863 instance=ExtResource("3_lc7k4")]
+position = Vector2(546, -81)
+
+[node name="Player" parent="." unique_id=1790906927 node_paths=PackedStringArray("ship") instance=ExtResource("2_co24e")]
 position = Vector2(269, 206)
+ship = NodePath("../ChunkManager/CrashedShip")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=416951506]
+z_index = -10
+scroll_scale = Vector2(0.01, 0.01)
+repeat_size = Vector2(1280, 720)
+follow_viewport = false
+
+[node name="StarsBG" type="Sprite2D" parent="Parallax2D" unique_id=1454041304]
+z_index = -1
+scale = Vector2(4.5, 4.5)
+texture = ExtResource("4_kj3p2")
+centered = false
